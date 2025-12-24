@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="scene-container">
+        <div id="particles-container"></div>
+        <!-- Local Audio Player (Most Reliable for local files) -->
+        <audio id="bg-music" src="song.m4a" preload="auto" loop></audio>
+
+        <!-- Birthday Decorations -->
+        <div class="confetti-container"></div>
+        <div class="balloons-container">
+            <div class="balloon balloon-1">🎈</div>
+            <div class="balloon balloon-2">🎈</div>
+            <div class="balloon balloon-3">🎈</div>
+            <div class="balloon balloon-4">🎈</div>
+            <div class="balloon balloon-5">🎈</div>
+        </div>
+        <div class="birthday-banner">
+            <span class="banner-text">✨ Happy Birthday ✨</span>
+        </div>
+
+        <!-- Interactive Gift Hitbox -->
+        <!-- Positioned approximately where the gift is in the image (center table) -->
+        <div id="gift-hitbox" class="gift-interaction">
+            <span class="pulse-ring"></span>
+        </div>
+
+        <!-- Live Clock Widget -->
+        <div id="live-clock" class="clock-container">
+            <div id="time-display" class="time">00:00</div>
+            <div id="date-display" class="date">Mon, Jan 1</div>
+        </div>
+
+        <!-- Birthday Splash/Intro -->
+        <div id="birthday-splash" class="overlay hidden">
+            <h1 class="splash-text">Happy Birthday!</h1>
+        </div>
+
+        <!-- Hidden Letter Overlay -->
+        <div id="letter-overlay" class="overlay hidden">
+            <div class="letter-container">
+                <button id="close-btn" class="close-btn">&times;</button>
+                <div class="paper">
+                    <!-- Page 1 -->
+                    <div class="page active-page" id="page-1">
+                        <div class="letter-content">
+                            <h1 class="handwritten-title">My Dearest,</h1>
+                            <p>Happy Birthday!</p>
+                            <p>
+                                I wanted to give you something as special as you are to me.
+                                Here are 75 reasons why I love you...
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Page 2: Reasons 1-25 -->
+                    <div class="page hidden-page" id="page-2">
+                        <div class="letter-content">
+                            <h3 class="handwritten-title" style="font-size:1.5rem; margin-bottom:10px;">Things I Love
+                                About You</h3>
+                            <ul class="love-list">
+                                <li>1) your eyes</li>
+                                <li>2) your hair</li>
+                                <li>3) your lips</li>
+                                <li>4) your name</li>
+                                <li>5) your personality</li>
+                                <li>6) your laugh</li>
+                                <li>7) your smile</li>
+                                <li>8) your voice</li>
+                                <li>9) your hands</li>
+                                <li>10) your embrace</li>
+                                <li>11) your joy</li>
+                                <li>12) your tears</li>
+                                <li>13) your face</li>
+                                <li>14) your kindness</li>
+                                <li>15) your affection</li>
+                                <li>16) our friendship</li>
+                                <li>17) your beauty</li>
+                                <li>18) your love</li>
+                                <li>19) your hugs</li>
+                                <li>20) your messages</li>
+                                <li>21) your style</li>
+                                <li>22) your forgiveness</li>
+                                <li>23) your perfection</li>
+                                <li>24) the time we spend together</li>
+                                <li>25) the memories we made</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Page 3: Reasons 26-50 -->
+                    <div class="page hidden-page" id="page-3">
+                        <div class="letter-content">
+                            <ul class="love-list">
+                                <li>26) the sound of you</li>
+                                <li>27) watching the videos you send me</li>
+                                <li>28) the jokes we make together</li>
+                                <li>29) how you make me happy within zeptoseconds</li>
+                                <li>30) the way you can love someone like me</li>
+                                <li>31) how i can talk to you and still not get bored</li>
+                                <li>32) the way we met somewhere and are so close now</li>
+                                <li>33) the thought of you</li>
+                                <li>34) the smell of you</li>
+                                <li>35) the selfishness (in a cute way)</li>
+                                <li>36) your strength (you are very strong)</li>
+                                <li>37) your bravery</li>
+                                <li>38) your intelligence</li>
+                                <li>39) your passion</li>
+                                <li>40) your creativity</li>
+                                <li>41) your patience</li>
+                                <li>42) you are respectable</li>
+                                <li>43) your positivity</li>
+                                <li>44) your trusting nature</li>
+                                <li>45) i believe everything you will say to me</li>
+                                <li>46) i can be myself around you</li>
+                                <li>47) i can listen to you without getting annoyed</li>
+                                <li>48) my dreams about you</li>
+                                <li>49) the fact that there is no downside about you</li>
+                                <li>50) i feel safe around you</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Page 4: Reasons 51-75 -->
+                    <div class="page hidden-page" id="page-4">
+                        <div class="letter-content">
+                            <ul class="love-list">
+                                <li>51) you are trustworthy</li>
+                                <li>52) you always light up my day</li>
+                                <li>53) you are constantly on my mind</li>
+                                <li>54) you are very independent</li>
+                                <li>55) you're incredible</li>
+                                <li>56) you will never let me down</li>
+                                <li>57) i can trust you with my secret</li>
+                                <li>58) well, you are ABSOLUTELY GORGEOUS!</li>
+                                <li>59) you can cheer me up</li>
+                                <li>60) you are adorable</li>
+                                <li>61) your humour never fails to make anyone laugh</li>
+                                <li>62) you are literally the definition of perfection</li>
+                                <li>63) i feel like im able to vent to you without feeling bad</li>
+                                <li>64) you're supportive</li>
+                                <li>65) you're honest</li>
+                                <li>66) you bring a huge smile to my face whenever i talk to you</li>
+                                <li>67) you make me feel like im actually important</li>
+                                <li>68) you never give up too easily</li>
+                                <li>69) you are always there (hehe funny number "69")</li>
+                                <li>70) your personality is really rad</li>
+                                <li>71) you are rad as well</li>
+                                <li>72) you love the real me</li>
+                                <li>73) you care for someone like me</li>
+                                <li>74) always with me in my bad days</li>
+                                <li>I LOVE YOU SO MUCH MY LOVE</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Page 5 -->
+                    <div class="page hidden-page" id="page-5">
+                        <div class="letter-content text-left-align">
+                            <p>You are my smile without reason, my peace without words, my joy in little things, my love
+                                without end.</p>
+                            <p>I want you and me to be together forever.</p>
+                            <p>Through every day, every moment, I want us to share our lives, our smiles, and our
+                                hearts. You are my everything, and I will always choose you.</p>
+                        </div>
+                    </div>
+
+                    <!-- Page 6 -->
+                    <div class="page hidden-page" id="page-6">
+                        <div class="letter-content text-left-align">
+                            <p>You are special to me. You are the only one I wouldn't mind losing sleep for, the only
+                                one I can never get tired of talking to, and the only one who crosses my mind constantly
+                                everyday.</p>
+                            <p>You are the only one who can make me smile without any intention and affect my emotions
+                                with every action of yours. I can't explain in words how much you mean to me, but you're
+                                the only one I'm afraid of losing and the one I want to keep in my life.</p>
+                            <p>I promise to always be there for you, through the good times and the tough ones. I will
+                                listen to you, support you, and make you feel loved every day. I will respect you and be
+                                honest with you, no matter what. Together, we will face life's challenges, and I will
+                                always choose you, no matter where life takes us. My love for you will grow stronger
+                                with each passing day, and I will always be yours.</p>
+                        </div>
+                    </div>
+
+                    <!-- Page 7 -->
+                    <div class="page hidden-page" id="page-7">
+                        <div class="letter-content text-left-align">
+                            <p>Can I hold your hand, not just today, but through every storm and sunrise?</p>
+                            <p>Can I be the one who listens to your silence and still understands?</p>
+                            <p>Can I stay when the world feels too heavy, and remind you how light love can feel?</p>
+                            <p>Can I love you in all the little ways — in every glance, every word, every heartbeat for
+                                as long as time remembers us?</p>
+
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="page-nav">
+                        <button id="prev-btn" class="nav-arrow" disabled>&#8592;</button>
+                        <span id="page-num">1 / 3</span>
+                        <button id="next-btn" class="nav-arrow">&#8594;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
